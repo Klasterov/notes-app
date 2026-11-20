@@ -1,0 +1,43 @@
+Laboratorul 3 - Varianta 13
+
+Hash-uri existente:
+alice  | $2a$10$...
+bob    | $2a$10$...
+toate parolele stocate sunt hash-uri bcrypt
+
+Parola de 3 caractere:
+HTTP 400
+{"message":"Parola trebuie să aibă minimum 12 caractere","error":"Bad Request","statusCode":400}
+
+Parola cu spațiu la început/final:
+HTTP 400
+{"message":"Parola nu poate începe sau termina cu spațiu","error":"Bad Request","statusCode":400}
+
+Login Alice:
+HTTP 200
+username=alice
+
+Payload JWT:
+{"sub":1,"username":"alice","iat":<timestamp>,"exp":<timestamp+3600>}
+Diferenta exp - iat = 300 secunde
+
+Alice cere nota 3, care apartine lui Bob:
+HTTP 404
+{"message":"Notița nu există","error":"Not Found","statusCode":404}
+
+Opt incercari de login gresite dupa resetarea ferestrei:
+401
+401
+401
+401
+401
+429
+429
+429
+
+pgAdmin:
+URL: http://localhost:8094
+HTTP login: 200
+Container: running
+Port local: 127.0.0.1:8094 -> 80
+Server PostgreSQL pentru pgAdmin: host=db, port=5432
