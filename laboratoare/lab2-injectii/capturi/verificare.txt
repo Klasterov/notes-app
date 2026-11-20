@@ -1,0 +1,18 @@
+Laboratorul 2 - Varianta 13
+
+Login valid:
+LOGIN=alice
+
+Cautare valida:
+HTTP 200
+
+Cautare cu 81 caractere:
+LIMIT=400 {"message":"Textul cautat poate avea maximum 80 de caractere","error":"Bad Request","statusCode":400}
+
+Payload SQL Injection la login:
+INJECTION=401 {"message":"Utilizator sau parola gresita","error":"Unauthorized","statusCode":401}
+
+Containere:
+Container db: running, port intern 5432
+Container api: running, port intern 3000
+Container web: running, 127.0.0.1:8093 -> 80

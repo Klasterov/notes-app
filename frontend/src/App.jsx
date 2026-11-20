@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { api } from './api';
 
 export default function App() {
@@ -112,8 +113,14 @@ function Notes({ onAuthError }) {
         <article className="card" key={note.id}>
           <h3>{note.title}</h3>
           {note.username && <small>de {note.username}</small>}
-          {/* Permitem formatare HTML în notițe (bold, italic...) */}
-          <div dangerouslySetInnerHTML={{ __html: note.content }} />
+          <div
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(note.content, {
+                ALLOWED_TAGS: ['b', 'i', 'ol', 'li'],
+                ALLOWED_ATTR: [],
+              }),
+            }}
+          />
           {tab === 'mine' && <button onClick={() => remove(note.id)}>Șterge</button>}
         </article>
       ))}

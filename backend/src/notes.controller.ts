@@ -22,15 +22,20 @@ export class NotesController {
   // Notițele mele, cu căutare după titlu
   @Get()
   async list(@Req() req, @Query('search') search = '') {
+    if (search.length > 80) {
+      throw new BadRequestException('Textul căutat poate avea maximum 80 de caractere');
+    }
+
     try {
       const result = await this.db.query(
         `SELECT id, title, content, is_public, created_at FROM notes
-         WHERE user_id = ${req.user.sub} AND title ILIKE '%${search}%'
+         WHERE user_id = $1 AND title ILIKE '%' || $2 || '%'
          ORDER BY id DESC`,
+        [req.user.sub, search],
       );
       return result.rows;
-    } catch (err) {
-      throw new BadRequestException(err.message);
+    } catch {
+      throw new BadRequestException('Căutarea nu a putut fi executată');
     }
   }
 
