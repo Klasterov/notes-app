@@ -1,0 +1,19 @@
+Laboratorul 4 – Varianta 13
+Utilizator: victor
+Mediu: Killercoda, Ubuntu 24.04.5 LTS
+Adresa IP publica: indisponibila; nu a fost creat un Droplet
+
+Rezultate observate:
+  systemd: running
+  Docker hello-world: reusit ca root si ca victor
+  Fail2ban: jail sshd activ
+  Fail2ban in sandbox: maxretry=5, findtime=600s, bantime=600s (valori implicite)
+  UFW: reguli SSH/80/443 pregatite; status inactive pentru a pastra accesul la sandbox
+  unattended-upgrades: ambele valori din 20auto-upgrades sunt "1"
+  SSH hardening: neaplicat; conexiunea Killercoda foloseste SSH
+  Nmap/IP public: neverificabile in acest sandbox
+
+Valorile Fail2ban necesare pentru varianta 13 pe un server dedicat:
+  maxretry=3
+  findtime=30m
+  bantime=2h

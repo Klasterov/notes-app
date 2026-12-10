@@ -1,0 +1,6 @@
+[sshd]
+enabled  = true
+backend  = systemd
+maxretry = 3
+findtime = 30m
+bantime  = 2h
